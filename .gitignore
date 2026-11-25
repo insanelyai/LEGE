@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+
+# Node
+node_modules/
+
+# Secrets
+.env
+.env.*
+
+# PDFs anywhere in the repo (source documents are too big for GitHub)
+*.[pP][dD][fF]
+
+# Processed ingestion output (.json and .jsonl); the .md notes stay tracked
+ingestion/processed/**/*.json
+ingestion/processed/**/*.jsonl
+
+## internal brainstorming docs and tdlr
+*.tldr
+TODO.md
