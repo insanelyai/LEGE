@@ -1,0 +1,33 @@
+# Extension sources loaded into Postgres by backend/ingestion/sources.py.
+#
+# Add a source:    add a [[source]] entry, then run the sync.
+# Remove a source: delete its entry, then run the sync (its chunks and mapping rows go with it).
+# Change a source: edit the entry or regenerate its files, then run the sync; unchanged sources are skipped.
+#
+#   cd backend && uv run python ingestion/sources.py
+#
+# File paths are relative to ingestion/processed/.
+#
+# Fields
+#   id          stable unique id, used as the prefix of every chunk id
+#   kind        comparison | judgement | update
+#   title       shown with search results and AI citations
+#   in_search   true = appears in /search results
+#   in_ai       true = AI mode may retrieve and cite it
+#   date, url, summary   optional
+#   chunks      list of chunks.jsonl files ({id, heading, body, pages, refs} per line;
+#               refs = sections the chunk is about, e.g. ["BNSS 35", "CrPC 41A"])
+#   mapping     optional mapping.jsonl (old <-> new sections), loaded into law_mapping
+
+[[source]]
+id = "old-vs-new-laws"
+kind = "comparison"
+title = "Ready Reckoner: BNSS, BNS and BSA compared with CrPC, IPC and IEA (High Court of Judicature at Allahabad, 2024)"
+date = 2024-04-15
+in_search = false
+in_ai = true
+chunks = [
+  "sources/old_vs_new_laws/comparision-for-new-law-24-v1/chunks.jsonl",
+  "sources/old_vs_new_laws/comparision-for-new-law-24-v2/chunks.jsonl",
+]
+mapping = "sources/old_vs_new_laws/mapping.jsonl"

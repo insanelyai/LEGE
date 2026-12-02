@@ -23,3 +23,6 @@ ingestion/processed/**/*.jsonl
 ## internal brainstorming docs and tdlr
 *.tldr
 TODO.md
+
+# Raw vision-model replies that failed to parse, kept locally for debugging
+ingestion/processed/**/failed/

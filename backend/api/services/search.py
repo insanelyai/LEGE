@@ -24,8 +24,6 @@ kw AS (
     LIMIT %(pool)s
 )
 SELECT c.id, c.doc, c.citation, c.breadcrumb, c.body, c.pages,
-    vec.r AS vec_rank,
-    kw.r AS kw_rank,
     (COALESCE(1.0/(%(k)s + vec.r), 0) + COALESCE(1.0/(%(k)s + kw.r), 0))::float AS score
 FROM vec FULL JOIN kw USING (id)
 JOIN chunks c USING (id)
@@ -48,4 +46,4 @@ if __name__ == "__main__":
     with psycopg.connect(s.database_url) as conn:
         for r in search(conn, embedder, " ".join(sys.argv[1:])):
             print(
-                f"{r['score']:.4f} {r['citation']:<16} vec={r['vec_rank']} kw={r['kw_rank']}")
+                f"{r['score']:.4f} {r['citation']:<16}")
